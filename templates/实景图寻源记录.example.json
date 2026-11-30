@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "journey_id": "填写真实旅程 ID",
   "day": 0,
   "accessed_at": "YYYY-MM-DD",
@@ -36,7 +36,9 @@
     {
       "url": "图片直链",
       "file": "媒体/第NN天/文件名.jpg",
-      "why_relevant": "说明它直接对应正文哪一句、与当日地理风貌或人文特色有何关系"
+      "why_relevant": "说明它直接对应正文哪一句、与当日地理风貌或人文特色有何关系",
+      "supports_core_argument": true,
+      "quality_tier": "Commons Quality image / 官方文旅航拍 / standard（按实际填写）"
     }
   ],
   "outcome": "photos_added",
@@ -73,5 +75,6 @@
     },
     "fallback_reason": null,
     "note": "真实底图须 ≥2 个渠道尝试；单次 502/404 不算失败，须换 webrd01-04 子域或换时段重试后才可降级为示意图。"
-  }
+  },
+  "quality_note": "优先 Commons Featured/Quality images、官方文旅航拍、政府开放数据卫星图；商业图库与署名媒体仅记录不下载。至少一张 selected 标 supports_core_argument=true。"
 }

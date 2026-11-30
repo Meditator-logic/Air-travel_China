@@ -81,6 +81,22 @@ def main():
             for item in selected if isinstance(selected, list) else []:
                 if not isinstance(item, dict) or not item.get("why_relevant"):
                     errors.append("selected 每条须说明与当日场景的 why_relevant")
+            # 照片质量最低要求（v5.11）：至少两张；schema_version>=2 时至少一张支撑当日核心论点
+            # 旧记录（v1，含事后补录）不追溯强制质量标记，只保留数量口径
+            if outcome == "photos_added":
+                if not isinstance(selected, list) or len(selected) < 2:
+                    errors.append("photos_added 须至少采用 2 张实景照片")
+                try:
+                    schema_ver = int(sdata.get("schema_version", 1))
+                except (TypeError, ValueError):
+                    schema_ver = 1
+                if schema_ver >= 2:
+                    if not any(isinstance(i, dict) and i.get("supports_core_argument") is True
+                               for i in (selected if isinstance(selected, list) else [])):
+                        errors.append("schema_version>=2 须至少一张 selected 标 supports_core_argument=true（支撑当日核心论点）")
+                    for i in (selected if isinstance(selected, list) else []):
+                        if isinstance(i, dict) and "supports_core_argument" in i and not isinstance(i["supports_core_argument"], bool):
+                            errors.append("supports_core_argument 必须为布尔值")
             # 底图寻源（v5.10）：≥2 渠道；real_base 底图文件在位；schematic_fallback 逐渠道失败理由
             bm = sdata.get("base_map_search")
             if not isinstance(bm, dict):
@@ -130,7 +146,8 @@ def main():
             errors.append("本趟目录未链接主日志")
     print(json.dumps({"ok": not errors, "day": args.day, "log": str(log), "errors": errors,
                       "photo_search_required": not retro, "base_map_required": not retro,
-                      "scope": "仅结构校验；文献、图片、路况、统计口径需人工复核"}, ensure_ascii=False, indent=2))
+                      "photo_quality_required": not retro,
+                      "scope": "仅结构校验；文献、图片、画质、路况、统计口径需人工复核"}, ensure_ascii=False, indent=2))
     return 2 if errors else 0
 
 
