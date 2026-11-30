@@ -33,7 +33,12 @@ def main():
     else:
         text = log.read_text(encoding="utf-8-sig")
     city = log.parent
-    for filename in [f"第{args.day:02d}天_来源记录.json", f"第{args.day:02d}天_归档核验记录.md", "目录.md"]:
+    required = [f"第{args.day:02d}天_来源记录.json", f"第{args.day:02d}天_归档核验记录.md", "目录.md"]
+    # 实景图寻源记录：新归档日强制；以 --log 回溯旧日豁免（历史早于 v5.9，不倒填记录）
+    retro = bool(args.log)
+    if not retro:
+        required.append(f"第{args.day:02d}天_实景图寻源记录.json")
+    for filename in required:
         if not (city / filename).is_file():
             errors.append("缺少 " + str(city / filename))
     src = city / f"第{args.day:02d}天_来源记录.json"
@@ -44,6 +49,38 @@ def main():
                 errors.append("来源 JSON 缺少当天序号或来源列表")
         except ValueError:
             errors.append("来源 JSON 无法解析")
+    if not retro:
+        search_path = city / f"第{args.day:02d}天_实景图寻源记录.json"
+        if search_path.is_file():
+            try:
+                sdata = json.loads(search_path.read_text(encoding="utf-8-sig"))
+            except ValueError:
+                sdata = {}
+                errors.append("实景图寻源记录 JSON 无法解析")
+            channels = sdata.get("channels", [])
+            if not isinstance(channels, list) or len(channels) < 3:
+                errors.append("实景图寻源记录缺少至少 3 个检索渠道")
+            else:
+                for idx, ch in enumerate(channels, 1):
+                    if not isinstance(ch, dict) or not ch.get("name") or not ch.get("query"):
+                        errors.append(f"寻源渠道 {idx} 缺少渠道名或查询词")
+                    if isinstance(ch, dict) and ch.get("result") not in ("hit", "no_hit", "error"):
+                        errors.append(f"寻源渠道 {idx} result 非法")
+            outcome = sdata.get("outcome")
+            if outcome not in ("photos_added", "no_usable_photo"):
+                errors.append("实景图寻源记录 outcome 非法")
+            selected = sdata.get("selected", [])
+            if outcome == "photos_added" and (not isinstance(selected, list) or not selected):
+                errors.append("outcome=photos_added 但 selected 为空")
+            if outcome == "no_usable_photo":
+                reason = str(sdata.get("fallback_reason") or "")
+                if not reason or reason in ("无来源可追溯", "无合适照片"):
+                    errors.append("no_usable_photo 必须写明 ≥3 渠道的降级理由")
+                if isinstance(selected, list) and selected:
+                    errors.append("no_usable_photo 不应有 selected 图片")
+            for item in selected if isinstance(selected, list) else []:
+                if not isinstance(item, dict) or not item.get("why_relevant"):
+                    errors.append("selected 每条须说明与当日场景的 why_relevant")
     if text:
         if "# 题注" not in text or "## 参考文献" not in text:
             errors.append("主日志缺少题注或参考文献")
@@ -62,6 +99,7 @@ def main():
         if journey_catalog.is_file() and log.name not in journey_catalog.read_text(encoding="utf-8-sig"):
             errors.append("本趟目录未链接主日志")
     print(json.dumps({"ok": not errors, "day": args.day, "log": str(log), "errors": errors,
+                      "photo_search_required": not retro,
                       "scope": "仅结构校验；文献、图片、路况、统计口径需人工复核"}, ensure_ascii=False, indent=2))
     return 2 if errors else 0
 

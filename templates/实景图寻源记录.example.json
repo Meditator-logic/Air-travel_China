@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "journey_id": "填写真实旅程 ID",
+  "day": 0,
+  "accessed_at": "YYYY-MM-DD",
+  "record_type": "daily_source_search",
+  "channels": [
+    {
+      "name": "Wikimedia Commons API",
+      "query": "示例查询词（按当日主题替换）",
+      "result": "hit",
+      "candidates": [
+        {
+          "url": "图片直链",
+          "source_page": "来源页 URL",
+          "author": "作者或机构",
+          "license": "CC BY-SA 4.0 等",
+          "shot_date": "YYYY 或 unknown"
+        }
+      ]
+    },
+    {
+      "name": "文旅局/景区官网",
+      "query": "示例查询词",
+      "result": "no_hit",
+      "candidates": []
+    },
+    {
+      "name": "官方或署名媒体图库",
+      "query": "示例查询词",
+      "result": "no_hit",
+      "candidates": []
+    }
+  ],
+  "selected": [
+    {
+      "url": "图片直链",
+      "file": "媒体/第NN天/文件名.jpg",
+      "why_relevant": "说明它直接对应正文哪一句、与当日地理风貌或人文特色有何关系"
+    }
+  ],
+  "outcome": "photos_added",
+  "fallback_reason": null,
+  "limitations": [
+    "模板尚未填写；不可作为正式寻源记录"
+  ]
+}
