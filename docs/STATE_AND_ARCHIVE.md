@@ -14,11 +14,11 @@
 
 ## 必备字段
 
-`journey_id`、`journey_status`、`start_anchor`、`required_end_anchor`、`macro_corridor`、`estimated_total_days`、`estimated_remaining_days`、`current_stage`、`next_macro_checkpoint`、`next_five_anchors`、`closed_counties`、`recent_counties`、`days_in_current_county`、`days_at_current_settlement`、`route_deviation_reason`、`last_route_audit`、`next_route_audit_day`、`last_completed_day`、`last_completed_log_date`、`last_log`、`next_day`、`current_overnight_anchor`、`route_outline`。
+`journey_id`、`journey_track`（`mainline` / `side`）、`project_root_relative`（主线 `../../`、城市特辑 `../../../`）、`journey_status`、`start_anchor`、`required_end_anchor`、`macro_corridor`、`estimated_total_days`、`estimated_remaining_days`、`current_stage`、`next_macro_checkpoint`、`next_five_anchors`、`closed_counties`、`recent_counties`、`days_in_current_county`、`days_at_current_settlement`、`route_deviation_reason`、`last_route_audit`、`next_route_audit_day`、`last_completed_day`、`last_completed_log_date`、`last_log`、`next_day`、`current_overnight_anchor`、`route_outline`。
 
 属于"环中国行"这类多闭环项目时，还须有 `program_id`、`program_name`、`journey_seq`、`journey_started_at`、`journey_closed_at`、`supersedes_journey_id`、`closure_report`、`state_archive` 与 `completed_journeys`。`completed_journeys` 每项须为完整闭环记录（journey_id、journey_name、journey_status、days、start_date、end_date、start_anchor、actual_end、closure_report、state_archive），不得只留简写。详见 [闭环生命周期规范](JOURNEY_CYCLE.md)。
 
-`next_five_anchors` 恰有五项，每项至少有 `planned_day`、`province`、`settlement` 和主题；第一项的 `planned_day` 应等于 `next_day`。为兼容当前历史归档，县级市、地级市可能用不同的 `county` 名称；续写时应在路线审计里说明比较层级，不用字符串不等代替地理判断。
+主线 `next_five_anchors` 恰有五项；城市特辑（side）为 1—5 项且 `next_route_audit_day` 可为 `null`。每项至少有 `planned_day`、`province`、`settlement` 和主题；第一项的 `planned_day` 应等于 `next_day`。为兼容当前历史归档，县级市、地级市可能用不同的 `county` 名称；续写时应在路线审计里说明比较层级，不用字符串不等代替地理判断。
 
 ## 目录约定（v5.7：项目层 + 闭环柜）
 
@@ -29,7 +29,7 @@
   GitHub发布包/                     RULES_ROOT（规范、模板、脚本）
   归档/                             规范历史、项目记录、历史快照
   旅程/
-    <journey_id>/                   ← 闭环柜：PROJECT_ROOT，独立自足可单独运行
+    <journey_id>/                   ← 主线闭环柜：PROJECT_ROOT，独立自足可单独运行
       旅行状态.json                 本趟机器可读进度（唯一事实来源）
       目录.md                       本趟日志索引（不是项目层总目录）
       路线总纲_<journey_id>.md
@@ -47,7 +47,9 @@
             来源资料和经核验的图像
 ```
 
-每日任务的 `PROJECT_ROOT` 指向**当前闭环柜**，`RULES_ROOT` 指向 `GitHub发布包/`。柜内 `旅行状态.json` 的 5 个规范指针以 `../../GitHub发布包/...` 回指规则库；`completed_journeys[].closure_report` / `state_archive` 用相对路径指向其他柜。项目移动或换盘后所有引用仍成立。首次运行可复制 `templates/目录.example.md` 创建**柜内**目录。每天新建地方 `目录.md`。`templates/来源记录.example.json` 和 `templates/归档核验记录.example.md` 只展示结构，使用时须填真实来源与核验结果。
+城市特辑柜的目录层级为 `旅程/城市特辑/<journey_id>/`（`journey_id` 用中文城市名，如 `2026-齐齐哈尔-city-01`），柜内文件与主线圈相同，5 个规范指针以 `../../../GitHub发布包/...` 回指；从 `templates/旅行状态_城市特辑.example.json` 起步。详见 [闭环生命周期规范 §10](JOURNEY_CYCLE.md)。
+
+每日任务的 `PROJECT_ROOT` 指向**当前主线闭环柜**，`RULES_ROOT` 指向 `GitHub发布包/`；城市特辑只在用户发任务时以该柜为 `PROJECT_ROOT` 启动，定时任务不得指向它。主线柜内 5 个规范指针以 `../../GitHub发布包/...` 回指规则库（城市特辑柜为 `../../../`）；项目层索引路径由 `project_root_relative` 给出，不硬编码层级；`completed_journeys[].closure_report` / `state_archive` 用相对路径指向其他柜。项目移动或换盘后所有引用仍成立。首次运行可复制 `templates/目录.example.md` 创建**柜内**目录。每天新建地方 `目录.md`。`templates/来源记录.example.json` 和 `templates/归档核验记录.example.md` 只展示结构，使用时须填真实来源与核验结果。
 
 主日志中的本地图片路径相对主日志所在目录。发给用户的本地链接需使用**完整绝对路径**，如 Windows 下的 `[打开日志](<F:/你的目录/第06天_主题.md>)` 或 Linux 下的 `[打开日志](/home/user/travel/第06天_主题.md)`；GitHub 仓库内部链接使用相对路径。不要把本机绝对路径硬编码到可移植提示词。
 

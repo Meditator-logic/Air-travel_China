@@ -68,3 +68,17 @@ git push -u origin main
 ```
 
 这一步需要你的 GitHub 仓库地址及本机认证。上传后的 README 链接从仓库首页打开；本机 `F:` 路径不会在他人的电脑或 GitHub 上生效。
+
+
+## 启动城市特辑（支线轨 side）
+
+城市特辑是用户按任务临时启动的单城市 3—5 日调研，不占主线趟次、不由定时任务推进。完整规则见 [闭环生命周期规范 §10](JOURNEY_CYCLE.md)。
+
+1. 用户发任务指定城市与天数（例如「做齐齐哈尔 3 日城市特辑」）。`journey_id` 用中文城市名，格式 `2026-<城市中文名>-city-<两位序号>`，如 `2026-齐齐哈尔-city-01`。
+2. 在 `旅程/城市特辑/<journey_id>/` 建柜，从 `templates/旅行状态_城市特辑.example.json` 复制为 `旅行状态.json`，按实际城市改写；`journey_track: side`、`journey_seq: null`、`supersedes_journey_id: null`、`project_root_relative: ../../../`，5 个规范指针保持 `../../../GitHub发布包/...`。复制 `目录.example.md` 与 `路线总纲.example.md` 到本柜并改写。
+3. 状态保持 `planned`，向用户列明城市、天数与未来锚点；**用户明确说「启动」后**才改 `active`。`preflight.py --root <该柜>` 在 planned 时返回 D、激活后返回 READY。
+4. 在项目根 `闭环台账.md`「城市特辑清单」与 `总目录.md`「城市特辑汇总」各登记一行。
+5. 激活后按 `prompts/DAILY_AGENT.md` 逐日执行；日志写入本柜 `省份/城市/`，项目层汇总只在启结时更新。
+6. 结项时在本柜写简短版 `结项报告_<journey_id>.md` 与 `<journey_id>_结项状态.json`，更新两处汇总；不改主线两柜状态，主线 `completed_journeys` 不追加城市特辑。
+
+**新对话可直接使用的启动提示词**（替换城市名即可）见项目运行目录 `旅程/城市特辑/README.md`。发布包使用者可按上述六步手写提示词。

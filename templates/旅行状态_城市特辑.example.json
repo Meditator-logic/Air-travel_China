@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "timezone": "Asia/Shanghai",
+  "program_id": null,
+  "program_name": null,
+  "journey_id": "2026-齐齐哈尔-city-01",
+  "journey_name": "齐齐哈尔城市特辑",
+  "journey_track": "side",
+  "project_root_relative": "../../../",
+  "journey_seq": null,
+  "journey_started_at": null,
+  "journey_closed_at": null,
+  "supersedes_journey_id": null,
+  "journey_status": "planned",
+  "closure_report": null,
+  "state_archive": null,
+  "active_prompt": "../../../GitHub发布包/prompts/DAILY_AGENT.md",
+  "log_template": "../../../GitHub发布包/templates/日志模板.md",
+  "log_template_travel_day": "../../../GitHub发布包/templates/行程日日志模板.md",
+  "editorial_standard": "../../../GitHub发布包/policies/EDITORIAL.md",
+  "route_control_standard": "../../../GitHub发布包/policies/ROUTE.md",
+  "route_outline": "路线总纲_2026-齐齐哈尔-city-01.md",
+  "start_anchor": {
+    "province": "黑龙江省",
+    "city": "齐齐哈尔市",
+    "settlement": "齐齐哈尔市区"
+  },
+  "required_end_anchor": {
+    "province": "黑龙江省",
+    "city": "齐齐哈尔市",
+    "settlement": "齐齐哈尔市区",
+    "reached": false
+  },
+  "macro_corridor": [
+    "齐齐哈尔市区",
+    "扎龙",
+    "富拉尔基",
+    "齐齐哈尔市区"
+  ],
+  "estimated_total_days": 3,
+  "estimated_remaining_days": 3,
+  "current_stage": 1,
+  "next_macro_checkpoint": "齐齐哈尔市区",
+  "next_five_anchors": [
+    {
+      "planned_day": 1,
+      "province": "黑龙江省",
+      "city": "齐齐哈尔市",
+      "settlement": "齐齐哈尔市区",
+      "theme": "老工业基地与铁路枢纽"
+    },
+    {
+      "planned_day": 2,
+      "province": "黑龙江省",
+      "city": "齐齐哈尔市",
+      "settlement": "齐齐哈尔市区",
+      "theme": "扎龙湿地与生态城市"
+    },
+    {
+      "planned_day": 3,
+      "province": "黑龙江省",
+      "city": "齐齐哈尔市",
+      "settlement": "齐齐哈尔市区",
+      "theme": "富拉尔基工业区与厂城关系"
+    }
+  ],
+  "closed_counties": [],
+  "recent_counties": [],
+  "days_in_current_county": 0,
+  "days_at_current_settlement": 0,
+  "route_deviation_reason": null,
+  "last_route_audit": null,
+  "current_overnight_anchor": {
+    "province": "黑龙江省",
+    "city": "齐齐哈尔市",
+    "settlement": "齐齐哈尔市区"
+  },
+  "last_completed_day": 0,
+  "last_completed_log_date": null,
+  "last_log": null,
+  "next_day": 1,
+  "next_route_audit_day": null,
+  "completed_journeys": []
+}

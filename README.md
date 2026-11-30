@@ -1,14 +1,14 @@
 # 每日一城：中国平行时空自驾壮游
 
-> ## ✅ 当前规范：**v5.7** — 本文件夹是唯一现行入口
+> ## ✅ 当前规范：**v5.8** — 本文件夹是唯一现行入口
 >
 > **每日任务只需让 `RULES_ROOT` 指向本文件夹**（`GitHub发布包/`），所有提示词、规范、模板、工具、文档都在这里，`旅行状态.json` 的规范指针也全部指向这里。
 >
-> v1—v6 旧规范已留档于项目根 `归档/规范历史/`，不再被调用。v5.7 = 项目层 + 闭环柜：`PROJECT_ROOT` 指向 `旅程/<journey_id>/`，每柜独立自足。
+> v1—v6 旧规范已留档于项目根 `归档/规范历史/`，不再被调用。v5.8 = 项目层 + 双轨柜：`PROJECT_ROOT` 指向主线 `旅程/<journey_id>/` 或城市特辑 `旅程/城市特辑/<journey_id>/`，每柜独立自足。
 
 这是一套让 AI 每天交付一篇**模拟自驾调研日志**的可移植工作流。它以路线状态驱动，在有起点、检查点和终点的全国旅程中逐日推进。日志使用可追溯资料、明确的统计口径、规划图与实景照片；第一人称驾驶只表示模拟情境。
 
-现行版本 v5.7（2026-12-01 提交）：`policies/ROUTE.md` 承接原路线控制规范 v1；`policies/EDITORIAL.md` 与两套日志模板承接原编写规范及模板 v4，并新增行程日/驻留日统一骨架、一事一处与图文对位；固定本机路径已改为可配置的 `PROJECT_ROOT`。初版整理于 2026-11-22。
+现行版本 v5.8（2026-12-01 提交，双轨模型）：`policies/ROUTE.md` 承接原路线控制规范 v1；`policies/EDITORIAL.md` 与两套日志模板承接原编写规范及模板 v4，并新增行程日/驻留日统一骨架、一事一处与图文对位；固定本机路径已改为可配置的 `PROJECT_ROOT`。初版整理于 2026-11-22。
 
 ## 当前版本包含什么
 
@@ -17,7 +17,7 @@
 | 入口 | `prompts/DAILY_AGENT.md` | 每天调用的门禁与执行指令 |
 | 规范 | `policies/EDITORIAL.md`、`policies/ROUTE.md` | 编写详略、路线控制与跨闭环边界 |
 | 模板 | `templates/日志模板.md`（驻留日）、`templates/行程日日志模板.md`（行程日） | 两套共用同一骨架的日志结构 |
-| 模板 | `templates/旅行状态.example.json`、`templates/闭环台账.example.md` 等 7 个样例 | 新旅程/新闭环启动与归档样例 |
+| 模板 | `templates/旅行状态.example.json`、`templates/旅行状态_城市特辑.example.json`、`templates/闭环台账.example.md` 等样例 | 主线与城市特辑启动、归档样例 |
 | 工具 | `tools/preflight.py`、`tools/verify_archive.py` | 日期门禁与归档结构校验 |
 | 文档 | `docs/` 下 6 篇 | 闭环生命周期、工作流、字段、迁移、来源与实操范例 |
 
@@ -27,7 +27,7 @@
 
 | 文件 | 用途 |
 |---|---|
-| [闭环生命周期规范](docs/JOURNEY_CYCLE.md) | 项目—闭环—日志三级模型、趟次交接、结项归档、文件命名与路径/媒体审计口径 |
+| [闭环生命周期规范](docs/JOURNEY_CYCLE.md) | 项目—闭环—日志三级模型、趟次交接、结项归档、双轨模型（第10节）、文件命名与路径/媒体审计口径 |
 | [工作流说明](docs/WORKFLOW.md) | 从门禁、选站、调研到归档的完整操作 |
 | [迁移与启动](docs/MIGRATION.md) | 新 agent、新目录、定时任务和旧旅程接续 |
 | [每日执行提示词](prompts/DAILY_AGENT.md) | 贴给其他 agent 或定时任务的可移植指令 |
@@ -52,7 +52,8 @@ AGENTS.md                       给支持仓库指令的 agent
 prompts/DAILY_AGENT.md          跨平台日常提示词
 policies/ROUTE.md               路线、停留和闭环规则
 policies/EDITORIAL.md           研究、引用和图像规则
-templates/旅行状态.example.json   安全的 planned 示例（含项目层字段）
+templates/旅行状态.example.json   主线 planned 示例（含项目层字段）
+templates/旅行状态_城市特辑.example.json  城市特辑 planned 示例（中文城市名、side 轨）
 templates/闭环台账.example.md     多闭环项目的台账样例
 templates/路线总纲.example.md     启动前路线设计样板
 templates/目录.example.md         运行目录的总目录样板

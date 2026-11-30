@@ -5,6 +5,8 @@
   "program_name": null,
   "journey_id": "example-loop-01",
   "journey_name": "示例北疆闭环",
+  "journey_track": "mainline",
+  "project_root_relative": "../../",
   "journey_seq": 1,
   "journey_started_at": null,
   "journey_closed_at": null,
