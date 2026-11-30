@@ -74,3 +74,14 @@
 ## 8. 状态字段最低要求
 
 旅行状态至少包含：journey_status、journey_id、start_anchor、required_end_anchor、macro_corridor、current_stage、next_macro_checkpoint、next_five_anchors、closed_counties、recent_counties、days_in_current_county、days_at_current_settlement、route_deviation_reason、estimated_total_days、estimated_remaining_days、last_route_audit、next_route_audit_day。
+
+多闭环项目另须有 program_id、program_name、journey_seq、supersedes_journey_id、journey_started_at、journey_closed_at、closure_report、state_archive 与完整的 completed_journeys。
+
+## 9. 跨闭环边界
+
+本节只约束**单趟内部**的路线；趟与趟之间按 [闭环生命周期规范](../docs/JOURNEY_CYCLE.md) 处理：
+
+- 新一趟的 `closed_counties`、`recent_counties`、住宿计数、未来五站与宏观走廊**按闭环重置**，不继承上一趟；可继承的只有未来专题清单与方法经验。
+- 新一趟的日志序号独立从 01 起，跨趟不连续递增；`journey_id` 一经启用不得修改。
+- 上一趟结项归档完成后才允许新一趟进入 `planned`，用户明确授权后才能转 `active`；台账与状态文件的趟次标识必须一致。
+- 因资料丰富而想延长当前趟时，仍受第 4、5 节约束；是否结项只看 `required_end_anchor` 与用户指令，不看素材存量。

@@ -16,14 +16,17 @@
 
 `journey_id`、`journey_status`、`start_anchor`、`required_end_anchor`、`macro_corridor`、`estimated_total_days`、`estimated_remaining_days`、`current_stage`、`next_macro_checkpoint`、`next_five_anchors`、`closed_counties`、`recent_counties`、`days_in_current_county`、`days_at_current_settlement`、`route_deviation_reason`、`last_route_audit`、`next_route_audit_day`、`last_completed_day`、`last_completed_log_date`、`last_log`、`next_day`、`current_overnight_anchor`、`route_outline`。
 
+属于"环中国行"这类多闭环项目时，还须有 `program_id`、`program_name`、`journey_seq`、`journey_started_at`、`journey_closed_at`、`supersedes_journey_id`、`closure_report`、`state_archive` 与 `completed_journeys`。`completed_journeys` 每项须为完整闭环记录（journey_id、journey_name、journey_status、days、start_date、end_date、start_anchor、actual_end、closure_report、state_archive），不得只留简写。详见 [闭环生命周期规范](JOURNEY_CYCLE.md)。
+
 `next_five_anchors` 恰有五项，每项至少有 `planned_day`、`province`、`settlement` 和主题；第一项的 `planned_day` 应等于 `next_day`。为兼容当前历史归档，县级市、地级市可能用不同的 `county` 名称；续写时应在路线审计里说明比较层级，不用字符串不等代替地理判断。
 
 ## 目录约定
 
 ```text
 PROJECT_ROOT/
-  旅行状态.json
-  目录.md
+  旅行状态.json          当前闭环的机器可读进度（唯一事实来源）
+  目录.md                当前闭环与历史闭环的人类索引
+  闭环台账.md            项目下所有闭环的清单与承接关系（跨趟索引）
   路线总纲_当前旅程.md
   省份/
     城市或住宿聚落/

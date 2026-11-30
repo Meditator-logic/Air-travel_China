@@ -15,11 +15,11 @@
 | 类别 | 现行 v5.5 文件 | 作用 |
 |---|---|---|
 | 入口 | `prompts/DAILY_AGENT.md` | 每天调用的门禁与执行指令 |
-| 规范 | `policies/EDITORIAL.md`、`policies/ROUTE.md` | 编写详略与路线控制 |
+| 规范 | `policies/EDITORIAL.md`、`policies/ROUTE.md` | 编写详略、路线控制与跨闭环边界 |
 | 模板 | `templates/日志模板.md`（驻留日）、`templates/行程日日志模板.md`（行程日） | 两套共用同一骨架的日志结构 |
-| 模板 | `templates/旅行状态.example.json` 等 5 个样例 | 新旅程启动与归档样例 |
+| 模板 | `templates/旅行状态.example.json`、`templates/闭环台账.example.md` 等 7 个样例 | 新旅程/新闭环启动与归档样例 |
 | 工具 | `tools/preflight.py`、`tools/verify_archive.py` | 日期门禁与归档结构校验 |
-| 文档 | `docs/` 下 5 篇 | 工作流、字段、迁移、来源与实操范例 |
+| 文档 | `docs/` 下 6 篇 | 闭环生命周期、工作流、字段、迁移、来源与实操范例 |
 
 日常执行**只需要本文件夹**；不要把运行目录里的日志、媒体、研究资料或历史归档放进 `RULES_ROOT`。
 
@@ -27,6 +27,7 @@
 
 | 文件 | 用途 |
 |---|---|
+| [闭环生命周期规范](docs/JOURNEY_CYCLE.md) | 项目—闭环—日志三级模型、趟次交接与结项归档 |
 | [工作流说明](docs/WORKFLOW.md) | 从门禁、选站、调研到归档的完整操作 |
 | [迁移与启动](docs/MIGRATION.md) | 新 agent、新目录、定时任务和旧旅程接续 |
 | [每日执行提示词](prompts/DAILY_AGENT.md) | 贴给其他 agent 或定时任务的可移植指令 |
@@ -51,7 +52,8 @@ AGENTS.md                       给支持仓库指令的 agent
 prompts/DAILY_AGENT.md          跨平台日常提示词
 policies/ROUTE.md               路线、停留和闭环规则
 policies/EDITORIAL.md           研究、引用和图像规则
-templates/旅行状态.example.json   安全的 planned 示例
+templates/旅行状态.example.json   安全的 planned 示例（含项目层字段）
+templates/闭环台账.example.md     多闭环项目的台账样例
 templates/路线总纲.example.md     启动前路线设计样板
 templates/目录.example.md         运行目录的总目录样板
 templates/日志模板.md             驻留日日志结构（不换住宿聚落；v5.5与行程日共用同一骨架）

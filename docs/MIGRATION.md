@@ -2,7 +2,7 @@
 
 ## 新建旅程
 
-将本发布包复制到任意操作系统和目录，记为规则库 `RULES_ROOT`。另建运行目录 `PROJECT_ROOT`；从 `templates/` 复制示例状态、路线总纲和总目录，改写路线内容。脚本从规则库目录运行，`--root` 始终指向运行目录。初始状态必须是 `planned`，由用户明确启动后才改成 `active`。把实际 `RULES_ROOT` 与 `PROJECT_ROOT` 一起传给所用 agent 的定时系统。
+将本发布包复制到任意操作系统和目录，记为规则库 `RULES_ROOT`。另建运行目录 `PROJECT_ROOT`；从 `templates/` 复制示例状态、路线总纲和总目录，改写路线内容。若属于"环中国行"这类多闭环项目，另建 `闭环台账.md`（可参照运行目录现有台账或 `templates/闭环台账.example.md`），并给状态填写 `program_id`、`journey_seq`、`supersedes_journey_id` 等项目层字段。脚本从规则库目录运行，`--root` 始终指向运行目录。初始状态必须是 `planned`，由用户明确启动后才改成 `active`。把实际 `RULES_ROOT` 与 `PROJECT_ROOT` 一起传给所用 agent 的定时系统。
 
 最小文件准备示例（命令在规则库目录运行；路径按本机替换）：
 
@@ -29,7 +29,15 @@ Windows 的 `F:\AITasks\Codex\中国自驾壮游` 只是原作者的运行目录
 4. 最近日志引用的本地媒体，或可访问的原始来源链接；
 5. 本仓库的规范、模板和提示词。
 
-迁移后先运行 `preflight.py`，再让新 agent 口头复述当前 `journey_status`、`next_day`、唯一夜宿地、未来五站、下一宏观检查点和已关闭区域。旧 agent 的定时任务要停止，确保只有一个写入者。**不要把本发布包的 planned 示例状态覆盖真实进度。**
+迁移后先运行 `preflight.py`，再让新 agent 口头复述当前 `journey_id`、`journey_status`、`next_day`、唯一夜宿地、未来五站、下一宏观检查点和已关闭区域；多闭环项目还要复述 `program_id`、`journey_seq` 和 `supersedes_journey_id`，确认没有把上一趟的状态带进新趟。旧 agent 的定时任务要停止，确保只有一个写入者。**不要把本发布包的 planned 示例状态覆盖真实进度。**
+
+## 开启项目内的下一趟闭环
+
+1. 确认上一趟已 `completed` 或 `terminated`，结项报告与 `旅程归档/<journey_id>_结项状态.json` 均已写入。
+2. 在新 `旅行状态.json` 里设新的 `journey_id`、`journey_seq = 上一趟 +1`、`supersedes_journey_id = 上一趟 ID`，状态为 `planned`；`closed_counties`、`recent_counties`、住宿计数、未来五站、宏观走廊全部按新趟重设，不复制上一趟。
+3. 在 `闭环台账.md` 追加一行并写明交接关系；日志序号从 `第01天` 重新开始。
+4. 经用户明确授权后才把状态改为 `active`；`preflight.py` 返回 `READY` 表示结构与日期门禁通过，仍需 agent 完成路线与资料核验。
+5. 完整规则见 [闭环生命周期规范](JOURNEY_CYCLE.md)。
 
 ## 定时任务设置
 
