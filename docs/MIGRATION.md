@@ -33,7 +33,7 @@ Windows 的 `F:\AITasks\Codex\中国自驾壮游` 只是原作者的运行目录
 
 ## 开启项目内的下一趟闭环
 
-1. 确认上一趟已 `completed` 或 `terminated`，结项报告与 `归档/旅程结项/<journey_id>_结项状态.json` 均已写入。
+1. 确认上一趟已 `completed` 或 `terminated`，结项报告与 `归档/旅程结项/<journey_id>/<journey_id>_结项状态.json` 均已写入。
 2. 在新 `旅行状态.json` 里设新的 `journey_id`、`journey_seq = 上一趟 +1`、`supersedes_journey_id = 上一趟 ID`，状态为 `planned`；`closed_counties`、`recent_counties`、住宿计数、未来五站、宏观走廊全部按新趟重设，不复制上一趟。
 3. 在 `闭环台账.md` 追加一行并写明交接关系；日志序号从 `第01天` 重新开始。
 4. 经用户明确授权后才把状态改为 `active`；`preflight.py` 返回 `READY` 表示结构与日期门禁通过，仍需 agent 完成路线与资料核验。
