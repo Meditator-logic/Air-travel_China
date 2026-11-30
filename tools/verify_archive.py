@@ -81,6 +81,36 @@ def main():
             for item in selected if isinstance(selected, list) else []:
                 if not isinstance(item, dict) or not item.get("why_relevant"):
                     errors.append("selected 每条须说明与当日场景的 why_relevant")
+            # 底图寻源（v5.10）：≥2 渠道；real_base 底图文件在位；schematic_fallback 逐渠道失败理由
+            bm = sdata.get("base_map_search")
+            if not isinstance(bm, dict):
+                errors.append("寻源记录缺少 base_map_search 底图寻源段")
+            else:
+                attempts = bm.get("attempts", [])
+                if not isinstance(attempts, list) or len(attempts) < 2:
+                    errors.append("底图寻源缺少至少 2 个渠道尝试")
+                else:
+                    for idx, at in enumerate(attempts, 1):
+                        if not isinstance(at, dict) or not at.get("channel") or not at.get("query"):
+                            errors.append(f"底图渠道 {idx} 缺少渠道名或查询词")
+                        if isinstance(at, dict) and at.get("result") not in ("hit", "no_hit", "error"):
+                            errors.append(f"底图渠道 {idx} result 非法")
+                b_outcome = bm.get("outcome")
+                if b_outcome not in ("real_base", "schematic_fallback"):
+                    errors.append("底图寻源 outcome 非法（real_base / schematic_fallback）")
+                if b_outcome == "real_base":
+                    sb = bm.get("selected_base") or {}
+                    bf = sb.get("file") if isinstance(sb, dict) else None
+                    if not bf:
+                        errors.append("real_base 但 selected_base.file 为空")
+                    elif not (city / bf).is_file():
+                        errors.append("real_base 底图文件不存在: " + bf)
+                    if isinstance(sb, dict) and not sb.get("source"):
+                        errors.append("real_base 须注明底图来源")
+                if b_outcome == "schematic_fallback":
+                    reason = str(bm.get("fallback_reason") or "")
+                    if not reason or reason in ("网络受限", "瓦片 502", "无底图", "在线瓦片因网络受限（502）未取得"):
+                        errors.append("schematic_fallback 必须逐条写明 ≥2 渠道的失败现象")
     if text:
         if "# 题注" not in text or "## 参考文献" not in text:
             errors.append("主日志缺少题注或参考文献")
@@ -99,7 +129,7 @@ def main():
         if journey_catalog.is_file() and log.name not in journey_catalog.read_text(encoding="utf-8-sig"):
             errors.append("本趟目录未链接主日志")
     print(json.dumps({"ok": not errors, "day": args.day, "log": str(log), "errors": errors,
-                      "photo_search_required": not retro,
+                      "photo_search_required": not retro, "base_map_required": not retro,
                       "scope": "仅结构校验；文献、图片、路况、统计口径需人工复核"}, ensure_ascii=False, indent=2))
     return 2 if errors else 0
 

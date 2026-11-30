@@ -43,5 +43,35 @@
   "fallback_reason": null,
   "limitations": [
     "模板尚未填写；不可作为正式寻源记录"
-  ]
+  ],
+  "base_map_search": {
+    "required": true,
+    "attempts": [
+      {
+        "channel": "高德路网瓦片",
+        "query": "示例：鞍山中心城区 z14 / 千山景区 z15",
+        "zoom": 14,
+        "result": "hit",
+        "coordinate_system": "GCJ-02",
+        "downloaded_at": "YYYY-MM-DD HH:MM"
+      },
+      {
+        "channel": "官方规划图/城区图",
+        "query": "示例：市自然资源局 国土空间总体规划 城区图",
+        "result": "no_hit",
+        "coordinate_system": null,
+        "downloaded_at": null
+      }
+    ],
+    "outcome": "real_base",
+    "selected_base": {
+      "type": "real_tile",
+      "file": "媒体/第NN天/第NN天_景点行程图_真实底图.png",
+      "source": "高德路网瓦片 z14（GCJ-02，YYYY-MM-DD 下载拼接）",
+      "coordinate_system": "GCJ-02",
+      "stitched_at": "YYYY-MM-DD HH:MM"
+    },
+    "fallback_reason": null,
+    "note": "真实底图须 ≥2 个渠道尝试；单次 502/404 不算失败，须换 webrd01-04 子域或换时段重试后才可降级为示意图。"
+  }
 }
