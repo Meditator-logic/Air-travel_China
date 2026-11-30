@@ -35,7 +35,8 @@ policies/EDITORIAL.md           研究、引用和图像规则
 templates/旅行状态.example.json   安全的 planned 示例
 templates/路线总纲.example.md     启动前路线设计样板
 templates/目录.example.md         运行目录的总目录样板
-templates/日志模板.md             每篇日志结构
+templates/日志模板.md             驻留日日志结构（不换住宿聚落；v5.5与行程日共用同一骨架）
+templates/行程日日志模板.md        行程日日志结构（换住宿聚落、主要时间在路上；附二为两模板骨架对照表）
 templates/来源记录.example.json   来源记录结构样板
 templates/归档核验记录.example.md  归档核验结构样板
 tools/preflight.py              读取状态与日期门禁
