@@ -2,7 +2,7 @@
 
 本仓库是工作流发布包，不是正在运行的旅行目录。`templates/旅行状态.example.json` 的 `planned` 状态不得擅自改为 `active`。
 
-执行每日任务前先读 `docs/WORKFLOW.md`、`docs/STATE_AND_ARCHIVE.md`、`policies/ROUTE.md`、`policies/EDITORIAL.md`、`templates/日志模板.md`（驻留日）、`templates/行程日日志模板.md`（行程日）和目标工作目录的 `旅行状态.json`、`目录.md`、当前路线总纲、最近一篇主日志。以用户给定的工作目录为准，不假定 `F:` 盘存在。
+执行每日任务前先读 `docs/WORKFLOW.md`、`docs/STATE_AND_ARCHIVE.md`、`policies/ROUTE.md`、`policies/EDITORIAL.md`、`templates/日志模板.md`（驻留日）、`templates/行程日日志模板.md`（行程日）和目标**闭环柜** `PROJECT_ROOT` 的 `旅行状态.json`、`目录.md`、当前路线总纲、最近一篇主日志；多趟项目另读 `PROJECT_ROOT/../../闭环台账.md`。以用户给定的工作目录为准，不假定 `F:` 盘存在。
 
 若 `journey_status` 不是 `active`，直接报告状态。若北京时间当日已经完整归档，不生成第二篇。仅执行 `next_five_anchors` 的第一项。写完全部文件并核验通过后才推进状态；失败时保留原状态并报告明确阻断。
 

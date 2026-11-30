@@ -63,8 +63,8 @@ def main():
         return emit("B", "宏观走廊或必须返回的终点缺失")
     if not (root / state["route_outline"]).is_file():
         return emit("B", "路线总纲不存在", path=state["route_outline"])
-    if not (root / "总目录.md").is_file():
-        return emit("B", "总目录不存在")
+    if not (root / "目录.md").is_file():
+        return emit("B", "本趟目录不存在", path=str(root / "目录.md"))
     if state["last_completed_day"] > 0 and (not state["last_log"] or not (root / state["last_log"]).is_file()):
         return emit("B", "最近一篇主日志不存在", path=state["last_log"])
     if last and today < last:

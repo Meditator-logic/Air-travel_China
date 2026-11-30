@@ -20,26 +20,34 @@
 
 `next_five_anchors` 恰有五项，每项至少有 `planned_day`、`province`、`settlement` 和主题；第一项的 `planned_day` 应等于 `next_day`。为兼容当前历史归档，县级市、地级市可能用不同的 `county` 名称；续写时应在路线审计里说明比较层级，不用字符串不等代替地理判断。
 
-## 目录约定
+## 目录约定（v5.7：项目层 + 闭环柜）
 
 ```text
-PROJECT_ROOT/
-  旅行状态.json          当前闭环的机器可读进度（唯一事实来源）
-  目录.md                当前闭环与历史闭环的人类索引
-  闭环台账.md            项目下所有闭环的清单与承接关系（跨趟索引）
-  路线总纲_当前旅程.md
-  省份/
-    城市或住宿聚落/
-      目录.md
-      第NN天_出发地至住宿地_主题.md
-      第NN天_来源记录.json
-      第NN天_归档核验记录.md
-      媒体/第NN天/
-        路线图.svg（真实底图优先，含指北针与方向箭头）
-        来源资料和经核验的图像
+项目根/                             ← 项目层：只做汇总与共享，不参与逐日读写
+  总目录.md                         跨趟汇总表与入口导航
+  闭环台账.md                       项目下所有闭环的清单与承接
+  GitHub发布包/                     RULES_ROOT（规范、模板、脚本）
+  归档/                             规范历史、项目记录、历史快照
+  旅程/
+    <journey_id>/                   ← 闭环柜：PROJECT_ROOT，独立自足可单独运行
+      旅行状态.json                 本趟机器可读进度（唯一事实来源）
+      目录.md                       本趟日志索引（不是项目层总目录）
+      路线总纲_<journey_id>.md
+      未来专题清单.md
+      结项报告_<journey_id>.md      结项后写入
+      <journey_id>_结项状态.json    结项快照
+      省份/
+        城市或住宿聚落/
+          目录.md
+          第NN天_出发地至住宿地_主题.md
+          第NN天_来源记录.json
+          第NN天_归档核验记录.md
+          媒体/第NN天/
+            路线图.svg（真实底图优先，含指北针与方向箭头）
+            来源资料和经核验的图像
 ```
 
-首次运行可复制本仓库的 `templates/目录.example.md` 创建根目录；每天新建地方 `目录.md`。`templates/来源记录.example.json` 和 `templates/归档核验记录.example.md` 只展示结构，使用时须填真实来源与核验结果，不可原样算作完整归档。
+每日任务的 `PROJECT_ROOT` 指向**当前闭环柜**，`RULES_ROOT` 指向 `GitHub发布包/`。柜内 `旅行状态.json` 的 5 个规范指针以 `../../GitHub发布包/...` 回指规则库；`completed_journeys[].closure_report` / `state_archive` 用相对路径指向其他柜。项目移动或换盘后所有引用仍成立。首次运行可复制 `templates/目录.example.md` 创建**柜内**目录。每天新建地方 `目录.md`。`templates/来源记录.example.json` 和 `templates/归档核验记录.example.md` 只展示结构，使用时须填真实来源与核验结果。
 
 主日志中的本地图片路径相对主日志所在目录。发给用户的本地链接需使用**完整绝对路径**，如 Windows 下的 `[打开日志](<F:/你的目录/第06天_主题.md>)` 或 Linux 下的 `[打开日志](/home/user/travel/第06天_主题.md)`；GitHub 仓库内部链接使用相对路径。不要把本机绝对路径硬编码到可移植提示词。
 

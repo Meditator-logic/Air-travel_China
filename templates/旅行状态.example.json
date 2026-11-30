@@ -12,7 +12,12 @@
   "journey_status": "planned",
   "closure_report": null,
   "state_archive": null,
-  "route_outline": "路线总纲_当前旅程.md",
+  "active_prompt": "../../GitHub发布包/prompts/DAILY_AGENT.md",
+  "log_template": "../../GitHub发布包/templates/日志模板.md",
+  "log_template_travel_day": "../../GitHub发布包/templates/行程日日志模板.md",
+  "editorial_standard": "../../GitHub发布包/policies/EDITORIAL.md",
+  "route_control_standard": "../../GitHub发布包/policies/ROUTE.md",
+  "route_outline": "路线总纲_<journey_id>.md",
   "start_anchor": {
     "province": "黑龙江省",
     "city": "哈尔滨市",
