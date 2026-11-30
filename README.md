@@ -27,7 +27,7 @@
 
 | 文件 | 用途 |
 |---|---|
-| [闭环生命周期规范](docs/JOURNEY_CYCLE.md) | 项目—闭环—日志三级模型、趟次交接与结项归档 |
+| [闭环生命周期规范](docs/JOURNEY_CYCLE.md) | 项目—闭环—日志三级模型、趟次交接、结项归档与文件命名规范 |
 | [工作流说明](docs/WORKFLOW.md) | 从门禁、选站、调研到归档的完整操作 |
 | [迁移与启动](docs/MIGRATION.md) | 新 agent、新目录、定时任务和旧旅程接续 |
 | [每日执行提示词](prompts/DAILY_AGENT.md) | 贴给其他 agent 或定时任务的可移植指令 |
