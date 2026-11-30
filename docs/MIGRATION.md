@@ -11,7 +11,7 @@ $travelRoot = 'F:\AITasks\Codex\新旅程'
 New-Item -ItemType Directory -Path $travelRoot -Force | Out-Null
 Copy-Item 'templates/旅行状态.example.json' (Join-Path $travelRoot '旅行状态.json')
 Copy-Item 'templates/路线总纲.example.md' (Join-Path $travelRoot '路线总纲_当前旅程.md')
-Copy-Item 'templates/目录.example.md' (Join-Path $travelRoot '目录.md')
+Copy-Item 'templates/目录.example.md' (Join-Path $travelRoot '总目录.md')
 python tools/preflight.py --root $travelRoot
 ```
 
@@ -23,7 +23,7 @@ Windows 的 `F:\AITasks\Codex\中国自驾壮游` 只是原作者的运行目录
 
 要从第 N 天真正接续，必须同时迁移：
 
-1. 最新 `旅行状态.json`、根 `目录.md`、路线总纲、未来专题清单；
+1. 最新 `旅行状态.json`、根 `总目录.md`、路线总纲、未来专题清单；
 2. 最近至少一篇主日志及其来源记录、归档核验记录；
 3. 过去行程的目录与 `closed_counties` 语义，足以核查折返冷却期；
 4. 最近日志引用的本地媒体，或可访问的原始来源链接；
@@ -33,7 +33,7 @@ Windows 的 `F:\AITasks\Codex\中国自驾壮游` 只是原作者的运行目录
 
 ## 开启项目内的下一趟闭环
 
-1. 确认上一趟已 `completed` 或 `terminated`，结项报告与 `旅程归档/<journey_id>_结项状态.json` 均已写入。
+1. 确认上一趟已 `completed` 或 `terminated`，结项报告与 `归档/旅程结项/<journey_id>_结项状态.json` 均已写入。
 2. 在新 `旅行状态.json` 里设新的 `journey_id`、`journey_seq = 上一趟 +1`、`supersedes_journey_id = 上一趟 ID`，状态为 `planned`；`closed_counties`、`recent_counties`、住宿计数、未来五站、宏观走廊全部按新趟重设，不复制上一趟。
 3. 在 `闭环台账.md` 追加一行并写明交接关系；日志序号从 `第01天` 重新开始。
 4. 经用户明确授权后才把状态改为 `active`；`preflight.py` 返回 `READY` 表示结构与日期门禁通过，仍需 agent 完成路线与资料核验。

@@ -58,7 +58,7 @@ def main():
                 errors.append("缺少关键标记: " + word)
         if (city / "目录.md").is_file() and log.name not in (city / "目录.md").read_text(encoding="utf-8-sig"):
             errors.append("地方目录未链接主日志")
-        if (root / "目录.md").is_file() and log.name not in (root / "目录.md").read_text(encoding="utf-8-sig"):
+        if (root / "总目录.md").is_file() and log.name not in (root / "总目录.md").read_text(encoding="utf-8-sig"):
             errors.append("总目录未链接主日志")
     print(json.dumps({"ok": not errors, "day": args.day, "log": str(log), "errors": errors,
                       "scope": "仅结构校验；文献、图片、路况、统计口径需人工复核"}, ensure_ascii=False, indent=2))

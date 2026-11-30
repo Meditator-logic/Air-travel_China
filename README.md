@@ -4,7 +4,7 @@
 >
 > **每日任务只需让 `RULES_ROOT` 指向本文件夹**（`GitHub发布包/`），所有提示词、规范、模板、工具、文档都在这里，`旅行状态.json` 的规范指针也全部指向这里。
 >
-> v1—v4 旧规范已移出工作目录，留档于运行目录的 `历史规范归档/v1` 至 `v4`，不再被调用。
+> v1—v4 旧规范已移出工作目录，留档于运行目录的 `归档/规范历史/v1` 至 `v4`，不再被调用。
 
 这是一套让 AI 每天交付一篇**模拟自驾调研日志**的可移植工作流。它以路线状态驱动，在有起点、检查点和终点的全国旅程中逐日推进。日志使用可追溯资料、明确的统计口径、规划图与实景照片；第一人称驾驶只表示模拟情境。
 
@@ -38,7 +38,7 @@
 ## 五分钟启动一趟新旅程
 
 1. 将本仓库放在一个**规则目录**；另建一个独立的 `PROJECT_ROOT` 作为**运行目录**。所有下面的 `python tools/...` 命令均从规则目录执行，`--root` 指向运行目录。
-2. 将 `templates/旅行状态.example.json` 复制到 `PROJECT_ROOT/旅行状态.json`，将 `templates/路线总纲.example.md` 复制到 `PROJECT_ROOT/路线总纲_当前旅程.md`，将 `templates/目录.example.md` 复制到 `PROJECT_ROOT/目录.md`。编辑状态、路线总纲和目录，使起点、终点、宏观走廊、预计天数、未来五站和夜宿锚点一致。初始 `journey_status` 保持 `planned`。
+2. 将 `templates/旅行状态.example.json` 复制到 `PROJECT_ROOT/旅行状态.json`，将 `templates/路线总纲.example.md` 复制到 `PROJECT_ROOT/路线总纲_当前旅程.md`，将 `templates/目录.example.md` 复制到 `PROJECT_ROOT/总目录.md`。编辑状态、路线总纲和目录，使起点、终点、宏观走廊、预计天数、未来五站和夜宿锚点一致。初始 `journey_status` 保持 `planned`。
 3. 先运行 `python tools/preflight.py --root "PROJECT_ROOT"`，应返回 `D planned`。用户明确启动后，才把状态改为 `active`；再次运行应返回 `READY`。
 4. 把 [每日执行提示词](prompts/DAILY_AGENT.md) 交给可联网、可读写文件的 agent。定时每天调用一次，并显式传入规则目录 `RULES_ROOT` 和运行目录 `PROJECT_ROOT`；agent 应自行取北京时间。
 5. 首篇的文件和目录写齐后，用 `python tools/verify_archive.py --root "PROJECT_ROOT" --day 1 --log "省份/城市或住宿聚落/第01天_实际文件名.md"` 做结构校验。再人工抽查来源、图像和路线，**最后**推进状态。状态推进后可省略 `--log` 重跑校验。
